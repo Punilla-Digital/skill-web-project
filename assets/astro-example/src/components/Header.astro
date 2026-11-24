@@ -1,0 +1,17 @@
+---
+interface Props {
+  name: string;
+  links: { label: string; href: string; current?: 'page' | 'location' }[];
+  logo?: { src: string; width: number; height: number };
+}
+const { name, links, logo } = Astro.props;
+---
+<header class="site-header">
+  {logo && <img {...logo} alt="" />}
+  <span>{name}</span>
+  <nav aria-label="Navegación principal">
+    <ul>
+      {links.map(({ label, href, current }) => <li><a href={href} aria-current={current}>{label}</a></li>)}
+    </ul>
+  </nav>
+</header>

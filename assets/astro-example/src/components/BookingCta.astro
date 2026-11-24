@@ -1,0 +1,15 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  label: string;
+  href: string;
+  description?: string;
+}
+const { id, title, label, href, description } = Astro.props;
+---
+<section id={id} class="booking-cta" aria-labelledby={id + '-title'}>
+  <h2 id={id + '-title'}>{title}</h2>
+  {description && <p>{description}</p>}
+  <a href={href}>{label}</a>
+</section>

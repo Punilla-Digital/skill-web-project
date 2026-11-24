@@ -1,0 +1,31 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Header from '../components/Header.astro';
+import HeroImage from '../components/HeroImage.astro';
+import FoodMenu from '../components/FoodMenu.astro';
+import OpeningHours from '../components/OpeningHours.astro';
+import BookingCta from '../components/BookingCta.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import { menu, hours, questions } from '../content/landing';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const links = [
+  { label: 'Carta', href: '#carta' },
+  { label: 'Horarios', href: '#horarios' },
+  { label: 'Reservas', href: '#reservas' },
+  { label: 'Preguntas', href: '#preguntas' },
+];
+---
+<SiteLayout title="Simulación gastronómica" description="Landing de prueba con carta, horarios e información de reservas.">
+  <Header slot="header" name="Simulación gastronómica" links={links} />
+  <HeroImage title="Una carta de muestra" summary="Ejercicio de composición de una landing gastronómica."
+    image={{ src: base + '/muestra.png', alt: '', width: 480, height: 200 }}
+    action={{ label: 'Consultar la carta', href: '#carta' }} />
+  <FoodMenu id="carta" title="Carta" groups={menu} />
+  <OpeningHours id="horarios" title="Horarios de muestra" entries={hours} />
+  <BookingCta id="reservas" title="Reservas" label="Consultar horarios de muestra" href="#horarios"
+    description="Esta simulación no recibe reservas." />
+  <Faq id="preguntas" title="Preguntas frecuentes" entries={questions} />
+  <Footer slot="footer" text="Simulación técnica de web-development" />
+</SiteLayout>

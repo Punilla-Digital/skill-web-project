@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  image: { src: string; width: number; height: number; alt: string };
+  summary?: string;
+  action?: { label: string; href: string };
+}
+const { title, image, summary, action } = Astro.props;
+---
+<section class="hero-image" aria-labelledby="hero-title">
+  <h1 id="hero-title">{title}</h1>
+  {summary && <p>{summary}</p>}
+  {action && <p><a href={action.href}>{action.label}</a></p>}
+  <img {...image} fetchpriority="high" />
+</section>

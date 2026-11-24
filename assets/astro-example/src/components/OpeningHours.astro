@@ -1,0 +1,16 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  entries: { days: string; hours: string }[];
+  note?: string;
+}
+const { id, title, entries, note } = Astro.props;
+---
+<section id={id} class="opening-hours" aria-labelledby={id + '-title'}>
+  <h2 id={id + '-title'}>{title}</h2>
+  <dl>
+    {entries.map(({ days, hours }) => <div><dt>{days}</dt><dd>{hours}</dd></div>)}
+  </dl>
+  {note && <p>{note}</p>}
+</section>

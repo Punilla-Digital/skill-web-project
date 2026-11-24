@@ -1,0 +1,11 @@
+---
+interface Props {
+  text: string;
+  links?: { label: string; href: string }[];
+}
+const { text, links } = Astro.props;
+---
+<footer class="site-footer">
+  <p>{text}</p>
+  {links?.length ? <ul>{links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}</ul> : null}
+</footer>

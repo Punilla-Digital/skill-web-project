@@ -1,0 +1,11 @@
+# Composición e identidad visual
+
+Para proponer una composición, ordená el recorrido por intención: explicar la oferta, resolver dudas, aportar confianza y facilitar la acción. Elegí widgets con contenido disponible y aprobado. Usá una imagen optimizada si el video todavía carece de material apto. Priorizá menú, horarios y reservas en gastronomía cuando existan datos y un destino de reserva verificado. Registrá por página el orden, objetivo de cada bloque, fuente de datos y CTA. Retirá bloques sin contenido suficiente y sus enlaces.
+
+En Astro, usá rutas en `src/pages/`, un layout compartido para shell y metadatos, componentes en `src/components/`, datos en `src/content/` o módulos locales y estilos en `src/styles/`. Componé cada ruta con imports y etiquetas Astro explícitas. Agregar un bloque consiste en importar su componente y pasarle datos. Cambiar su orden consiste en mover la etiqueta. Retirarlo incluye revisar navegación, CTA y referencias al identificador. Conservá IDs estables, únicos por página y descriptivos.
+
+Para pasar de landing a institucional, reutilizá layout, widgets, identidad y datos. Extraé contenido extenso a rutas con propósito propio y mantené un resumen enlazado en Inicio. Actualizá navegación, SEO por ruta y enlaces entrantes. Si ya se difundió un fragmento, conservá su ancla en un resumen que enlace a la nueva ruta. Usá `BASE_URL` para rutas locales cuando el alojamiento tenga un subdirectorio.
+
+La identidad corporativa aporta logotipo, tono, paleta y activos aprobados. La identidad web define su aplicación en pantalla, con jerarquías, combinaciones de contraste, estados, escalas, espaciados y comportamiento responsive. Centralizá las decisiones web en CSS propio del proyecto, por ejemplo `src/styles/identity.css` con variables semánticas, tipografías, reglas base y estados. Usá clases en los widgets para aplicar la identidad desde el proyecto. Los breakpoints CSS pueden quedar como reglas documentadas.
+
+Para una futura extracción con `web-identity-generator`, registrá en las decisiones la revisión aprobada, ruta de los tokens, fuentes y licencias, fuentes de logotipos, variantes, breakpoints, estados y páginas representativas. Conservá ejemplos verificables de la aplicación. Este contrato de entrega tampoco requiere que esa skill exista hoy.

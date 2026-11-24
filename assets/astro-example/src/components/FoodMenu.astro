@@ -1,0 +1,29 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  groups: {
+    name: string;
+    items: { name: string; description?: string; price?: string; allergens?: string }[];
+  }[];
+}
+const { id, title, groups } = Astro.props;
+---
+<section id={id} class="food-menu" aria-labelledby={id + '-title'}>
+  <h2 id={id + '-title'}>{title}</h2>
+  {groups.map(({ name, items }) => (
+    <div class="food-menu-group">
+      <h3>{name}</h3>
+      <ul>
+        {items.map((item) => (
+          <li>
+            <strong>{item.name}</strong>
+            {item.price && <span> · {item.price}</span>}
+            {item.description && <p>{item.description}</p>}
+            {item.allergens && <p>Alérgenos: {item.allergens}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>

@@ -1,0 +1,16 @@
+.npm-cache/
+node_modules/
+dist/
+.astro/
+.functional-*/
+# Herramientas y directorios protegidos del entorno local
+/.agents/
+/.codex/
+/.aws/
+.npm/
+__pycache__/
+*.py[cod]
+*.tmp
+*.swp
+*~
+/tmp/

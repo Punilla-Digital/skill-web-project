@@ -1,51 +1,45 @@
-# Web Project
+# Web Development 1.0.0
 
-Habilidad completa de Punilla Digital para organizar y desarrollar proyectos web desde el brief hasta la publicación. Reemplaza la versión básica de este repositorio.
-
-## Qué incluye
-
-- Relevamiento comercial, alcance y criterios de aceptación.
-- Investigación de mercado y referencias.
-- Tres direcciones visuales comparables y registro de la elección.
-- Arquitectura, contenido e inventario de fotos y videos.
-- Implementación por etapas, feedback y documentación de decisiones.
-- Revisión responsive, accesibilidad y SEO básico.
-- Preparación de demos, revisión del cliente y publicación autorizada.
-- Script para crear carpetas y documentación sin sobrescribir archivos.
-- Icono y metadatos para agentes compatibles.
-
-## Archivos
-
-- [SKILL.md](SKILL.md): procedimiento completo.
-- [references/project-structure.md](references/project-structure.md): estructura adaptable.
-- [scripts/init_project.py](scripts/init_project.py): inicializador.
-- [agents/openai.yaml](agents/openai.yaml): nombre, prompt e icono.
-- [assets/icon.svg](assets/icon.svg): icono de la habilidad.
+Habilidad de Punilla Digital para desarrollar landings y sitios institucionales con identidad propia. Conserva el método de relevamiento, investigación, propuestas, entregas por etapas, feedback y publicación autorizada de Web Project.
 
 ## Uso
 
-En un agente compatible, copiar la carpeta completa con el nombre `web-project` a su directorio de habilidades. Conservar scripts, referencias e iconos junto a SKILL.md. Subir el repositorio a GitHub no instala automáticamente la habilidad en ChatGPT.
-
-Ejemplo de pedido:
-
-> Usá Web Project para organizar una web de un hotel. Investigá referencias, proponé tres estilos y registrá el proceso por etapas.
-
-Inicializar un proyecto con Python 3:
+Para instalar manualmente desde la raíz de este repositorio, exportá los archivos del tag local a la carpeta de habilidades. Usá una carpeta de destino nueva o vacía.
 
 ```bash
-python scripts/init_project.py /ruta/al/proyecto --name "Mi proyecto"
+mkdir -p "$HOME/.agents/skills/web-development" &&
+  git archive --format=tar v1.0.0 | tar -xf - -C "$HOME/.agents/skills/web-development"
 ```
 
-Ejecutar desde la carpeta de esta habilidad o usar la ruta completa del script. Se crean ocho documentos en docs/ y carpetas para investigación, recursos, tres propuestas, síntesis, revisiones y despliegue. El script conserva archivos existentes; no instala dependencias, inicia Git ni publica.
+Ejemplo de invocación:
 
-## Requisitos y alcance
+> Usá $web-development para diseñar una landing gastronómica. Proponé la composición a partir del objetivo comercial, los medios aprobados y el presupuesto.
 
-El inicializador usa únicamente la biblioteca estándar de Python. La implementación del sitio requiere las herramientas del stack elegido. Investigación, capturas, informes PDF y QR necesitan herramientas equivalentes disponibles en el agente; no se incluyen habilidades de terceros.
+- [SKILL.md](SKILL.md) define el flujo de trabajo.
+- [AGENTS.md](AGENTS.md) orienta el mantenimiento del repositorio.
+- [Catálogo funcional](references/widgets.md) documenta los 18 widgets.
+- [Composición e identidad](references/architecture.md), [integraciones](references/integrations.md), [estructura de proyecto](references/project-structure.md) y [calidad y publicación](references/quality.md) detallan el método.
+- [Inicializador documental](scripts/init_project.py) conserva los archivos existentes y acepta `--proposals N` para crear carpetas de propuestas.
+- [Simulación Astro](assets/astro-example/) implementa siete widgets con datos neutrales, una imagen de prueba y estilos locales.
 
-El método toma como referencia una experiencia previa con PGB, pero no impone su sector, estética ni número de páginas. No incluye archivos privados ni recursos del cliente. Adaptar identidad, alcance y estructura a cada proyecto.
+## Validación local
 
-## Origen
+Desde la raíz, ejecutá el validador de skill-creator con `python3 /ruta/a/skill-creator/scripts/quick_validate.py .`. Para el ejemplo, activá el Node de su `.nvmrc` con node-environment y ejecutá:
 
-Copia de la habilidad instalada en Complementos, publicada el 15/10/2026. Esta publicación no modifica la habilidad instalada.
+```bash
+cd assets/astro-example
+npm ci
+npm test
+npm run build
+```
 
-[Punilla Digital](https://punilladigital.com.ar/) · [Licencia](LICENSE)
+Las pruebas requieren Python 3, compilan variantes aisladas y comprueban el artefacto, incluidos los recursos y una ruta adicional de carta, mediante un servidor local de archivos. El build manual genera `assets/astro-example/dist/`. La simulación usa `noindex` y su CTA dirige a una sección local de horarios.
+
+La validación de 1.0.0 cubre HTML generado, composición, cambio de identidad, reproducibilidad del build, anclas y servicio estático local. Quedan pendientes la revisión en un navegador real (apariencia responsive, interacción por teclado, contraste y rendimiento percibido) y la verificación en un hosting real. Los once widgets pendientes solo tienen contrato documentado. Consultá los [detalles técnicos de Astro y Sharp](assets/astro-example/README.md).
+
+## Origen y licencia
+
+- Habilidad de origen: `web-project`, derivada de la experiencia con PGB Flight.
+- Repositorio de origen según el reflog de este clon: `/home/sinuhe/proyectos/skill-web-project`.
+- Commit de origen: `3b0b857acb788492ecabde46a56915cff8bf3a8c` (15 de octubre de 2026).
+- Licencia: [LICENSE](LICENSE), conservada desde el commit de origen.

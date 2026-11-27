@@ -2,7 +2,7 @@
 name: web-development
 description: Diseñar y desarrollar landings y sitios institucionales profesionales desde el relevamiento comercial hasta la demo, auditoría y publicación autorizada. Usar para sitios estáticos nuevos con Astro o para evolucionar sitios existentes respetando su stack, identidad y decisiones aprobadas.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Web Development

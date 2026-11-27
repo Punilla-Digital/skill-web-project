@@ -1,5 +1,6 @@
 """Ejecuta la composición base y una variante dentro de una copia descartable."""
 
+import argparse
 from contextlib import contextmanager
 from functools import partial
 from html.parser import HTMLParser
@@ -10,6 +11,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 from threading import Thread
+from urllib.parse import unquote, urlsplit
 from urllib.request import urlopen
 
 
@@ -74,7 +76,21 @@ def request(url):
         return response.read()
 
 
-def verify_output(project, base, sections, accent, *, has_menu_route=False):
+@contextmanager
+def reader(directory, files_only):
+    if files_only:
+        def read_file(url):
+            path = directory / unquote(urlsplit(url).path).lstrip("/")
+            if path.is_dir():
+                path /= "index.html"
+            return path.read_bytes()
+        yield read_file
+    else:
+        with serve(directory) as origin:
+            yield lambda url: request(origin + url)
+
+
+def verify_output(project, base, sections, accent, *, files_only, has_menu_route=False):
     subprocess.run(
         ["npm", "run", "build"],
         cwd=project,
@@ -101,17 +117,17 @@ def verify_output(project, base, sections, accent, *, has_menu_route=False):
     public_site = public_root / base.lstrip("/")
     public_site.parent.mkdir(exist_ok=True, parents=True)
     shutil.copytree(dist, public_site, dirs_exist_ok=True)
-    with serve(public_root) as origin:
-        assert request(origin + base) == html
+    with reader(public_root, files_only) as read:
+        assert read(base) == html
         for asset in doc.assets:
             assert asset.startswith(base), asset
-            request(origin + asset)
+            read(asset)
         css = "".join(doc.styles) + "".join(
-            request(origin + asset).decode() for asset in doc.assets if asset.endswith(".css")
+            read(asset).decode() for asset in doc.assets if asset.endswith(".css")
         )
         assert "--accent:" + accent in css.replace(" ", ""), css
         if has_menu_route:
-            menu_html = request(origin + base + "carta/")
+            menu_html = read(base + "carta/")
             menu_doc = Document(menu_html.decode())
             assert menu_doc.sections == ["carta"] and menu_doc.noindex
             assert b"Pasta con tomate" in menu_html
@@ -119,6 +135,9 @@ def verify_output(project, base, sections, accent, *, has_menu_route=False):
 
 
 def run():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--files-only", action="store_true", help="Comprueba archivos sin abrir un socket HTTP")
+    files_only = parser.parse_args().files_only
     with TemporaryDirectory(prefix=".functional-", dir=ROOT) as directory:
         project = Path(directory)
         for name in ("src", "public"):
@@ -128,8 +147,8 @@ def run():
         (project / "node_modules").symlink_to(ROOT / "node_modules", target_is_directory=True)
 
         sections = ["carta", "horarios", "reservas", "preguntas"]
-        baseline = verify_output(project, "/", sections, "#17446a")
-        assert verify_output(project, "/", sections, "#17446a") == baseline
+        baseline = verify_output(project, "/", sections, "#17446a", files_only=files_only)
+        assert verify_output(project, "/", sections, "#17446a", files_only=files_only) == baseline
 
         page = project / "src/pages/index.astro"
         lines = page.read_text().splitlines(keepends=True)
@@ -155,9 +174,10 @@ import { menu } from '../content/landing';
 """
         )
         verify_output(
-            project, "/demo/", ["horarios", "carta", "reservas"], "#385285", has_menu_route=True
+            project, "/demo/", ["horarios", "carta", "reservas"], "#385285", files_only=files_only, has_menu_route=True
         )
-    print("Composición, recompilación, identidad, enlaces y servicio estático verificados.")
+    print("Composición, recompilación, identidad y enlaces verificados.")
+    print("Comprobación por archivos" if files_only else "Servicio HTTP estático verificado")
 
 
 if __name__ == "__main__":

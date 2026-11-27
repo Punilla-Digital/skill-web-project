@@ -1,4 +1,4 @@
-# Web Development 1.0.0
+# web-development 1.1.0
 
 Habilidad de Punilla Digital para desarrollar landings y sitios institucionales con identidad propia. Conserva el método de relevamiento, investigación, propuestas, entregas por etapas, feedback y publicación autorizada de Web Project.
 
@@ -7,8 +7,8 @@ Habilidad de Punilla Digital para desarrollar landings y sitios institucionales 
 Para instalar manualmente desde la raíz de este repositorio, exportá los archivos del tag local a la carpeta de habilidades. Usá una carpeta de destino nueva o vacía.
 
 ```bash
-mkdir -p "$HOME/.agents/skills/web-development" &&
-  git archive --format=tar v1.0.0 | tar -xf - -C "$HOME/.agents/skills/web-development"
+mkdir -p "$HOME/.agents/skills" && mkdir "$HOME/.agents/skills/web-development" &&
+  git archive --format=tar v1.1.0 | tar -xf - -C "$HOME/.agents/skills/web-development"
 ```
 
 Ejemplo de invocación:
@@ -40,6 +40,10 @@ La validación de 1.0.0 cubre HTML generado, composición, cambio de identidad, 
 ## Origen y licencia
 
 - Habilidad de origen: `web-project`, derivada de la experiencia con PGB Flight.
-- Repositorio de origen según el reflog de este clon: `/home/sinuhe/proyectos/skill-web-project`.
+- Repositorio de origen según el reflog de este clon: `https://github.com/Punilla-Digital/skill-web-project`.
 - Commit de origen: `3b0b857acb788492ecabde46a56915cff8bf3a8c` (15 de octubre de 2026).
 - Licencia: [LICENSE](LICENSE), conservada desde el commit de origen.
+
+Consultá el [changelog](CHANGELOG.md) para el historial de versiones.
+
+En entornos que impiden abrir sockets, ejecutá `npm test -- --files-only` para probar las rutas y recursos en el sistema de archivos. Registrá la verificación HTTP como pendiente.
